@@ -7,14 +7,13 @@ import java.util.List;
 
 /**
  * Resolves the user ids that should receive the filing received email for a given filing kind.
- * Implement this and register it as a Spring bean to add recipients for a new filing kind.
  */
 public interface RecipientResolver {
 
     boolean supports(String kind);
 
     /**
-     * @return the distinct recipient user ids, presenter first
+     * @return the distinct recipient user ids (including the presenter user id) for a given filing
      */
-    List<String> resolve(FilingReceived payload, Transaction item); // TODO: extend to include FilingProcessed
+    List<String> resolve(FilingReceived payload, Transaction item);
 }
