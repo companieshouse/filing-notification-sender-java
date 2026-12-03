@@ -21,7 +21,7 @@ public class FilingReceivedDataMapper {
     }
 
     MessageSendData map(Transaction transaction, String originalDescription, FilingReceived payload, String mappedDescription,
-            uk.gov.companieshouse.filing.received.Transaction item) {
+            uk.gov.companieshouse.filing.received.Transaction item, String recipientUserId) {
         SubmissionRecord submissionRecord = payload.getSubmission();
         String companyName = transaction.getCompanyName();
         if (originalDescription.contains("insolvency") || item.getKind().contains("registered-office-address#LIQAD01")) {
@@ -40,7 +40,7 @@ public class FilingReceivedDataMapper {
                 .companyName(companyName)
                 .companyNumber(companyNumber)
                 .filingDescription(mappedDescription)
-                .to(payload.getPresenter().getUserId())
+                .to(recipientUserId)
                 .subject(subject)
                 .filingDate(dateMapper.formatFullMonth(transaction.getClosedAt().substring(0, 10), true))
                 .receivedAtDate(dateMapper.formatFullMonth(submissionRecord.getReceivedAt().substring(0, 10), true))

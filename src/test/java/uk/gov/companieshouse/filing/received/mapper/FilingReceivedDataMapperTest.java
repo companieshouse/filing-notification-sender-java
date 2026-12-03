@@ -58,7 +58,7 @@ class FilingReceivedDataMapperTest {
         MessageSendData expected = buildMessageSendData(expectedCompanyName);
 
         // when
-        MessageSendData actual = mapper.map(transaction, originalDescription, payload, "mappedDesc", item);
+        MessageSendData actual = mapper.map(transaction, originalDescription, payload, "mappedDesc", item, "recipientUserId");
 
         // then
         assertEquals(expected, actual);
@@ -84,7 +84,7 @@ class FilingReceivedDataMapperTest {
         MessageSendData expected = buildMessageSendData("transactionCompanyName", "12345678");
 
         // when
-        MessageSendData actual = mapper.map(transaction, "originalDesc", payload, "mappedDesc", item);
+        MessageSendData actual = mapper.map(transaction, "originalDesc", payload, "mappedDesc", item, "recipientUserId");
 
         // then
         assertEquals(expected, actual);
@@ -97,7 +97,7 @@ class FilingReceivedDataMapperTest {
         data.chsUrl(CHS_URL);
         data.companyName(companyName);
         data.filingDescription("mappedDesc");
-        data.to("presenterUserId");
+        data.to("recipientUserId");
         data.subject("mappedDesc received for " + companyName);
         data.filingDate("20 April 2026");
         data.receivedAtDate("20 April 2026");

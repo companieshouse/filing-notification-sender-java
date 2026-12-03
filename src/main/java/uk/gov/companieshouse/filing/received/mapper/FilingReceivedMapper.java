@@ -27,7 +27,7 @@ public class FilingReceivedMapper {
     }
 
     public MessageSend map(FilingReceived payload, uk.gov.companieshouse.filing.received.Transaction item,
-            uk.gov.companieshouse.api.model.transaction.Transaction transaction) {
+            uk.gov.companieshouse.api.model.transaction.Transaction transaction, String recipientUserId) {
 
         String originalDesc = transaction.getFilings().get(item.getSubmissionId()).getDescription();
 
@@ -37,13 +37,13 @@ public class FilingReceivedMapper {
         String messageId = "<" + payload.getSubmission().getTransactionId() + "." + randomNumber + EMAIL_SUFFIX;
 
         MessageSendData data = filingReceivedDataMapper.map(transaction, originalDesc, payload,
-                descriptionTemplate.mappedDescription(), item);
+                descriptionTemplate.mappedDescription(), item, recipientUserId);
         return new MessageSend()
                 .appId(APP_ID + "." + descriptionTemplate.template())
                 .messageType(descriptionTemplate.template())
                 .messageId(messageId)
                 .data(data)
                 .createdAt(localDateTimeSupplier.get().toString())
-                .userId(payload.getPresenter().getUserId());
+                .userId(recipientUserId);
     }
 }
