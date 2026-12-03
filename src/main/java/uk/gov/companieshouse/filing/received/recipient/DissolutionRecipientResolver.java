@@ -74,7 +74,7 @@ public class DissolutionRecipientResolver implements RecipientResolver {
         }
 
         try {
-            return Optional.of(objectMapper.readValue(json, DissolutionFilingData.class));
+            return Optional.ofNullable(objectMapper.readValue(json, DissolutionFilingData.class));
         } catch (JsonProcessingException ex) {
             LOGGER.error("Failed to deserialise filing data for dissolution submission [%s], sending to presenter only".formatted(submissionId), ex, DataMapHolder.getLogMap());
             return Optional.empty();
