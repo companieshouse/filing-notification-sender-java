@@ -1,0 +1,17 @@
+{
+  "company_name": "REA TEST LTD",
+  "closed_at": "2026-11-23T10:10:32Z",
+  "filings": {
+    "021787-298317-763347-1": {
+      "description": "Registered Email Address update statement made 23 November 2026",
+      "links": {
+        "resource": "/transactions/021787-298317-763347/registered-email-address"
+      },
+      "status": "accepted",
+      "type": "registered-email-address",
+      "company_number": "15220419",
+      "description_identifier": "",
+      "processed_at": "2026-11-23T10:19:56Z"
+    }
+  }
+}

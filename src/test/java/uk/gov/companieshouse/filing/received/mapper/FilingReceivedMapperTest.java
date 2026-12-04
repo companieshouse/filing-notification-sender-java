@@ -45,19 +45,19 @@ class FilingReceivedMapperTest {
         when(filingReceivedTemplateMapper.mapDescriptionTemplates(any(), any()))
                 .thenReturn(new DescriptionTemplate("mappedDesc", "template"));
         when(randomNumberGenerator.random()).thenReturn("12345");
-        when(filingReceivedDataMapper.map(any(), any(), any(), any(), any())).thenReturn(new MessageSendData());
+        when(filingReceivedDataMapper.map(any(), any(), any(), any(), any(), any())).thenReturn(new MessageSendData());
         when(localDateTimeSupplier.get()).thenReturn(LocalDateTime.of(2026, 4, 28, 12, 30, 30));
 
         MessageSend expected = buildMessageSend();
 
         // when
-        MessageSend actual = filingReceivedMapper.map(payload, item, transaction);
+        MessageSend actual = filingReceivedMapper.map(payload, item, transaction, "recipientUserId");
 
         // then
         assertEquals(expected, actual);
         verify(filingReceivedTemplateMapper).mapDescriptionTemplates("originalDesc", item);
         verify(randomNumberGenerator).random();
-        verify(filingReceivedDataMapper).map(transaction, "originalDesc", payload, "mappedDesc", item);
+        verify(filingReceivedDataMapper).map(transaction, "originalDesc", payload, "mappedDesc", item, "recipientUserId");
     }
 
     private static MessageSend buildMessageSend() {
@@ -67,7 +67,7 @@ class FilingReceivedMapperTest {
                 .messageId("<transactionId.12345@companieshouse.gov.uk>")
                 .data(new MessageSendData())
                 .createdAt("2026-04-28T12:30:30")
-                .userId("userId");
+                .userId("recipientUserId");
     }
 
     private static FilingReceived buildPayload() {

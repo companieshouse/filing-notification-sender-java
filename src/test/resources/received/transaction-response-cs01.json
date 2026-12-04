@@ -1,0 +1,17 @@
+{
+  "company_name": "CS TEST LTD",
+  "closed_at": "2026-11-22T10:10:32Z",
+  "filings": {
+    "021787-298317-763347-1": {
+      "description": "Confirmation statement made on 22 November 2026 with no updates",
+      "links": {
+        "resource": "/transactions/021787-298317-763347/confirmation-statement/637ccd796a9d9e10fd1229ea"
+      },
+      "status": "accepted",
+      "type": "confirmation-statement",
+      "company_number": "15220419",
+      "description_identifier": "",
+      "processed_at": "2026-11-22T10:19:56Z"
+    }
+  }
+}

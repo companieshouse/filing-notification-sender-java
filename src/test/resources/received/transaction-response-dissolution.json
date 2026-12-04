@@ -1,0 +1,17 @@
+{
+  "company_name": "DISSOLUTION TEST LTD",
+  "closed_at": "2026-04-16T10:10:32Z",
+  "filings": {
+    "021787-298317-763347-1": {
+      "description": "Application to strike off and dissolve a company",
+      "links": {
+        "resource": "/company/15220419/transactions/021787-298317-763347/dissolution"
+      },
+      "status": "accepted",
+      "type": "dissolution#ds01",
+      "company_number": "15220419",
+      "description_identifier": "",
+      "processed_at": "2026-04-16T10:19:56Z"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "application_id": "6309912450514.apps.ch.gov.uk",
+  "attempt": 0,
+  "channel_id": {
+    "string": "chs"
+  },
+  "presenter": {
+    "forename": null,
+    "language": "en",
+    "surname": null,
+    "user_id": "WoJPSpnEN_p8g1ENkLoA1VnFPQM"
+  },
+  "submission": {
+    "company_number": {
+      "string": "15220419"
+    },
+    "company_name": "DISSOLUTION TEST LTD",
+    "received_at": "2026-04-16T10:19:45Z",
+    "transaction_id": "021787-298317-763347"
+  },
+  "items": [
+    {
+      "data": "{\"company_name\":\"DISSOLUTION TEST LTD\",\"company_number\":\"15220419\",\"payment_method\":\"credit-card\",\"payment_reference\":\"ref\",\"sign_date\":\"2026-04-16\",\"links\":[],\"officers\":[{\"person_name\":{\"forename\":\"A\",\"surname\":\"B\"},\"sign_date\":\"2026-04-16\",\"email\":\"a@test.com\",\"ip_address\":\"127.0.0.1\",\"user_id\":\"signatory1\"},{\"person_name\":{\"forename\":\"A\",\"surname\":\"B\"},\"sign_date\":\"2026-04-16\",\"email\":\"p@test.com\",\"ip_address\":\"127.0.0.1\",\"user_id\":\"WoJPSpnEN_p8g1ENkLoA1VnFPQM\"},{\"person_name\":{\"forename\":\"A\",\"surname\":\"B\"},\"sign_date\":\"2026-04-16\",\"email\":\"b@test.com\",\"ip_address\":\"127.0.0.1\",\"user_id\":\"signatory2\"},{\"person_name\":{\"forename\":\"A\",\"surname\":\"B\"},\"sign_date\":\"2026-04-16\",\"email\":\"a@test.com\",\"ip_address\":\"127.0.0.1\",\"user_id\":\"signatory1\"},{\"person_name\":{\"forename\":\"A\",\"surname\":\"B\"},\"sign_date\":\"2026-04-16\",\"email\":\"legacy@test.com\",\"ip_address\":\"127.0.0.1\"}]}",
+      "kind": "dissolution#ds01",
+      "submission_language": "en",
+      "submission_id": "021787-298317-763347-1"
+    }
+  ]
+}
