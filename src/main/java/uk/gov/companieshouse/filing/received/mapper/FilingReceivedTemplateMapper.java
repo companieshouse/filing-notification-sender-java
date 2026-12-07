@@ -1,12 +1,12 @@
 package uk.gov.companieshouse.filing.received.mapper;
 
-import org.springframework.stereotype.Component;
-import uk.gov.companieshouse.filing.common.mapper.MapperUtils;
-import uk.gov.companieshouse.filing.received.Transaction;
-
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_DESCRIPTION;
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_KIND_DS01;
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_KIND_LLDS01;
+
+import org.springframework.stereotype.Component;
+import uk.gov.companieshouse.filing.common.mapper.MapperUtils;
+import uk.gov.companieshouse.filing.received.Transaction;
 
 @Component
 public class FilingReceivedTemplateMapper {
@@ -66,7 +66,8 @@ public class FilingReceivedTemplateMapper {
                 ? DISSOLUTION_KIND_LLDS01
                 : DISSOLUTION_KIND_DS01;
 
-        return new DescriptionTemplate(description, MapperUtils.constructTemplateName(FILING_RECEIVED_TEMPLATE_PREFIX, templateSuffix));
+        return new DescriptionTemplate(description,
+                MapperUtils.constructTemplateName(FILING_RECEIVED_TEMPLATE_PREFIX, templateSuffix));
     }
 
     private static DescriptionTemplate mapDefaultTemplates(String description) {

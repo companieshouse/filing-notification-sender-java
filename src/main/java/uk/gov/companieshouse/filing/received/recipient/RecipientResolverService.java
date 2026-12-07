@@ -1,10 +1,9 @@
 package uk.gov.companieshouse.filing.received.recipient;
 
+import java.util.List;
 import org.springframework.stereotype.Service;
 import uk.gov.companieshouse.filing.received.FilingReceived;
 import uk.gov.companieshouse.filing.received.Transaction;
-
-import java.util.List;
 
 @Service
 public class RecipientResolverService {

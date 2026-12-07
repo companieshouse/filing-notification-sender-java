@@ -1,9 +1,8 @@
 package uk.gov.companieshouse.filing.received.recipient;
 
+import java.util.List;
 import uk.gov.companieshouse.filing.received.FilingReceived;
 import uk.gov.companieshouse.filing.received.Transaction;
-
-import java.util.List;
 
 /**
  * Resolves the user ids that should receive the filing received email for a given filing kind.

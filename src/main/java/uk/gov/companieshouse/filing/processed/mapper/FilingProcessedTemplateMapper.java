@@ -1,12 +1,12 @@
 package uk.gov.companieshouse.filing.processed.mapper;
 
-import org.springframework.stereotype.Component;
-import uk.gov.companieshouse.api.model.transaction.Filing;
-import uk.gov.companieshouse.filing.common.mapper.MapperUtils;
-
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_DESCRIPTION;
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_KIND_DS01;
 import static uk.gov.companieshouse.filing.common.mapper.Constants.DISSOLUTION_KIND_LLDS01;
+
+import org.springframework.stereotype.Component;
+import uk.gov.companieshouse.api.model.transaction.Filing;
+import uk.gov.companieshouse.filing.common.mapper.MapperUtils;
 
 @Component
 public class FilingProcessedTemplateMapper {
@@ -18,11 +18,9 @@ public class FilingProcessedTemplateMapper {
         return switch (description) {
             case String desc when desc.contains("insolvency") -> mapInsolvencyDescriptionTemplates(description);
             case String desc when desc.contains("Package accounts") -> mapPackageAccountsTemplates(description);
-            case String desc when desc.contains("Registered Email Address") ->
-                    mapRegisteredEmailAddressTemplates(description);
+            case String desc when desc.contains("Registered Email Address") -> mapRegisteredEmailAddressTemplates(description);
             case String desc when desc.toUpperCase().contains("ACSP APPLICATION") -> mapAcspTemplates(description);
-            case String desc when desc.contains(DISSOLUTION_DESCRIPTION) ->
-                    mapDissolutionTemplates(description, filing);
+            case String desc when desc.contains(DISSOLUTION_DESCRIPTION) -> mapDissolutionTemplates(description, filing);
             default -> mapDefaultTemplates(description);
         };
     }

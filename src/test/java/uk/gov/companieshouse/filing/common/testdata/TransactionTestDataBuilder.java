@@ -1,10 +1,9 @@
 package uk.gov.companieshouse.filing.common.testdata;
 
-import uk.gov.companieshouse.api.model.transaction.Filing;
-import uk.gov.companieshouse.api.model.transaction.Transaction;
-
 import java.util.HashMap;
 import java.util.Map;
+import uk.gov.companieshouse.api.model.transaction.Filing;
+import uk.gov.companieshouse.api.model.transaction.Transaction;
 
 public class TransactionTestDataBuilder {
 

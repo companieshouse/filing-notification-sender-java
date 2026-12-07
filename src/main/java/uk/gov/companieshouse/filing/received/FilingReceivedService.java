@@ -18,7 +18,7 @@ public class FilingReceivedService implements Service<FilingReceived> {
     private final RecipientResolverService recipientResolverService;
 
     public FilingReceivedService(TransactionsApiClient transactionsApiClient, FilingReceivedMapper filingReceivedMapper,
-                                 KafkaApiClient kafkaApiClient, RecipientResolverService recipientResolverService) {
+            KafkaApiClient kafkaApiClient, RecipientResolverService recipientResolverService) {
         this.transactionsApiClient = transactionsApiClient;
         this.filingReceivedMapper = filingReceivedMapper;
         this.kafkaApiClient = kafkaApiClient;
