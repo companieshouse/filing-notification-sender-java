@@ -1,7 +1,17 @@
 package uk.gov.companieshouse.filing.received.recipient;
 
+import static uk.gov.companieshouse.filing.Application.NAMESPACE;
+import static uk.gov.companieshouse.filing.common.mapper.Constants.DS01;
+import static uk.gov.companieshouse.filing.common.mapper.Constants.LLDS01;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import uk.gov.companieshouse.filing.common.logging.DataMapHolder;
@@ -9,17 +19,6 @@ import uk.gov.companieshouse.filing.received.FilingReceived;
 import uk.gov.companieshouse.filing.received.Transaction;
 import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
-
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
-import java.util.Set;
-
-import static uk.gov.companieshouse.filing.Application.NAMESPACE;
-import static uk.gov.companieshouse.filing.common.mapper.Constants.DS01;
-import static uk.gov.companieshouse.filing.common.mapper.Constants.LLDS01;
 
 /**
  * Sends the dissolution filing received email to the applicant/presenter and every unique signatory.
@@ -44,7 +43,8 @@ public class DissolutionRecipientResolver implements RecipientResolver {
     @Override
     public List<String> resolve(FilingReceived payload, Transaction item) {
         String presenterId = payload.getPresenter().getUserId();
-        List<DissolutionFilingData.Officer> signatories = deserialise(item).map(DissolutionFilingData::officers).orElse(List.of());
+        List<DissolutionFilingData.Officer> signatories = deserialise(item).map(DissolutionFilingData::officers)
+                .orElse(List.of());
 
         if (signatories.isEmpty()) {
             return List.of(presenterId);
@@ -55,7 +55,9 @@ public class DissolutionRecipientResolver implements RecipientResolver {
 
         signatories.forEach(officer -> {
             if (officer == null || StringUtils.isBlank(officer.userId())) {
-                LOGGER.info("Skipping dissolution signatory with no user_id for submission [%s]".formatted(item.getSubmissionId()), DataMapHolder.getLogMap());
+                LOGGER.info(
+                        "Skipping dissolution signatory with no user_id for submission [%s]".formatted(item.getSubmissionId()),
+                        DataMapHolder.getLogMap());
             } else {
                 recipients.add(officer.userId());
             }
@@ -69,14 +71,16 @@ public class DissolutionRecipientResolver implements RecipientResolver {
         final var submissionId = item.getSubmissionId();
 
         if (StringUtils.isBlank(json)) {
-            LOGGER.error("No filing data for dissolution submission [%s], sending to presenter only".formatted(submissionId), DataMapHolder.getLogMap());
+            LOGGER.error("No filing data for dissolution submission [%s], sending to presenter only".formatted(submissionId),
+                    DataMapHolder.getLogMap());
             return Optional.empty();
         }
 
         try {
             return Optional.ofNullable(objectMapper.readValue(json, DissolutionFilingData.class));
         } catch (JsonProcessingException ex) {
-            LOGGER.error("Failed to deserialise filing data for dissolution submission [%s], sending to presenter only".formatted(submissionId), ex, DataMapHolder.getLogMap());
+            LOGGER.error("Failed to deserialise filing data for dissolution submission [%s], sending to presenter only".formatted(
+                    submissionId), ex, DataMapHolder.getLogMap());
             return Optional.empty();
         }
     }

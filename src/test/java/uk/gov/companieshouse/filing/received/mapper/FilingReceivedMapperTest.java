@@ -1,5 +1,11 @@
 package uk.gov.companieshouse.filing.received.mapper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -13,13 +19,6 @@ import uk.gov.companieshouse.filing.common.testdata.TransactionTestDataBuilder;
 import uk.gov.companieshouse.filing.received.FilingReceived;
 import uk.gov.companieshouse.filing.received.PresenterRecord;
 import uk.gov.companieshouse.filing.received.SubmissionRecord;
-
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class FilingReceivedMapperTest {
@@ -40,7 +39,8 @@ class FilingReceivedMapperTest {
         // given
         FilingReceived payload = buildPayload();
         uk.gov.companieshouse.filing.received.Transaction item = buildItem();
-        Transaction transaction = TransactionTestDataBuilder.aTransaction().withFilingDescription("submissionId", "originalDesc").build();
+        Transaction transaction = TransactionTestDataBuilder.aTransaction().withFilingDescription("submissionId", "originalDesc")
+                .build();
 
         when(filingReceivedTemplateMapper.mapDescriptionTemplates(any(), any()))
                 .thenReturn(new DescriptionTemplate("mappedDesc", "template"));
